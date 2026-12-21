@@ -1,4 +1,8 @@
-# Zeyh DRAM Tweaker
+# Zeyh DRAM Tweaker (PrimeBuild fork)
+
+> **Fork não oficial / Unofficial fork.** Versão modificada por [PrimeBuild](https://github.com/PrimeBuild-pc) desde 2026-12-21, a partir da 1.3.0 do projeto original de Zeyh Tweaks: [zeyhcrazy/ZeyhDramTweaker](https://github.com/zeyhcrazy/ZeyhDramTweaker). As mudanças estão no [CHANGELOG](CHANGELOG.md).
+>
+> Modified by PrimeBuild since 2026-12-21, based on version 1.3.0 of the original project by Zeyh Tweaks. It fixes DDR5 EXPO / XMP 3.0 profile voltages, makes DDR5 Manual guidance follow the SPD evidence, and adds Italian, Russian, Simplified Chinese and Japanese. Please report problems with this version here, not to the original author.
 
 Calculadora de timings e tensões de RAM para Ryzen, do Zen 1 ao Zen 5, DDR4 e DDR5. Ela lê a memória do seu PC, compara o que está rodando com o recomendado, mede a latência em nanossegundos e já traz o TestMem5 para testar a estabilidade.
 

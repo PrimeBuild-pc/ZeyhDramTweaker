@@ -257,6 +257,7 @@ foreach (var (dir, manual) in new[] { ("", false), ("manual", true), ("manual-fu
     System.Text.Encoding.ASCII.GetBytes("EXPO").CopyTo(d5, 832); d5[842] = 0x27; d5[843] = 0x27; d5[844] = 0x30;
     U16(d5, 846, 333); U16(d5, 848, 10000); U16(d5, 850, 12000); U16(d5, 852, 12000); U16(d5, 854, 25333); U16(d5, 856, 37333); U16(d5, 860, 160);
     var m5 = ZeyhDramTweaker.Core.Hardware.SpdDecoder.DecodeDdr5(d5, 0x51)!;
+    var same = ZeyhDramTweaker.Core.Hardware.SpdDecoder.DecodeDdr5(d5, 0x52)!;   // before the XMP bytes below change d5
     var e5 = m5.Profiles.First();
     if (e5.Name != "EXPO 1" || e5.MTs != 6000 || e5.Label != "30-36-36-76" || Math.Abs(e5.Vdd!.Value - 1.35) > 1e-9) Fail($"DDR5 EXPO {e5.Name} {e5.MTs} {e5.Label} {e5.Vdd}");
     // XMP 3.0 profile 1 at 704 opens with VPP, VDD, VDDQ (same bytes as the Corsair 6000 C36 kit read on AM5)
@@ -269,7 +270,6 @@ foreach (var (dir, manual) in new[] { ("", false), ("manual", true), ("manual-fu
     // the EXPO profile feeds the DDR5 Manual mode
     var r5 = Calculator.Calculate(new CalcInput { Platform = Platform.Zen5, IcId = m5.IcId!, Preset = Preset.Safe, Profile = Profile.Manual, Ranks = 1, Dimms = 2, MTs = e5.MTs, Manual = e5.Timings });
     if (!r5.Ok || r5.Value(Ddr4Layout.Primary, "tCL") != "30" || r5.Value(Ddr4Layout.Primary, "tRCDRD") != "36") Fail($"DDR5 manual from EXPO ok={r5.Ok} tCL={r5.Value(Ddr4Layout.Primary, "tCL")} tRCD={r5.Value(Ddr4Layout.Primary, "tRCDRD")}");
-    var same = ZeyhDramTweaker.Core.Hardware.SpdDecoder.DecodeDdr5(d5, 0x52)!;
     if (!m5.HasSameConfiguration(same) || !m5.HasSharedDdr5Profile(e5, [m5, same], 2))
         Fail("Identical DDR5 DIMMs did not attest to a shared SPD profile");
     if (m5.HasSharedDdr5Profile(e5, [m5, same], 3) ||

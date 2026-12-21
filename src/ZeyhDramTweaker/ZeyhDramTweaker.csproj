@@ -11,9 +11,9 @@
     <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
     <AssemblyName>ZeyhDramTweaker</AssemblyName>
     <RootNamespace>ZeyhDramTweaker</RootNamespace>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <Product>Zeyh DRAM Tweaker</Product>
-    <Company>Zeyh Tweaks</Company>
+    <Company>Zeyh Tweaks (PrimeBuild fork)</Company>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
   </PropertyGroup>
