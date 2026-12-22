@@ -1,86 +1,117 @@
-# Zeyh DRAM Tweaker (PrimeBuild fork)
+<div align="center">
+  <img src="src/ZeyhDramTweaker/Assets/logo.png" alt="Zeyh DRAM Tweaker logo" width="128">
+  <h1>Zeyh DRAM Tweaker (PrimeBuild fork)</h1>
+  <p><strong>Free, open-source RAM timing and voltage calculator for AMD Ryzen, from Zen 1 to Zen 5, DDR4 and DDR5.</strong><br>It reads the memory in your PC, compares it with the recommended values and helps you test the result.</p>
+  <p>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ZeyhDramTweaker?style=plastic&amp;logo=github"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ZeyhDramTweaker/total?style=plastic&amp;logo=github&amp;label=downloads&amp;color=2ea44f"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ZeyhDramTweaker/build.yml?branch=main&amp;style=plastic&amp;logo=githubactions&amp;label=build"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ZeyhDramTweaker?style=plastic&amp;logo=github"></a>
+    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/Discord-Prime%20Build-5865F2?style=plastic&amp;logo=discord&amp;logoColor=white"></a>
+  </p>
+  <p>
+    <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
+    <img alt=".NET 9" src="https://img.shields.io/badge/.NET-9-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
+    <a href="#languages"><img alt="Six interface languages" src="https://img.shields.io/badge/UI%20languages-6-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
+    <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/badge/license-GPLv3-2ea44f?style=plastic"></a>
+  </p>
+  <p><a href="#download">Download</a> · <a href="#features">Features</a> · <a href="#how-to-use-it">How to use it</a> · <a href="#screenshots">Screenshots</a> · <a href="#faq">FAQ</a> · <a href="#build-from-source">Build</a> · <a href="#credits">Credits</a></p>
+  <p><a href="README.pt-BR.md">Leia em português</a></p>
+  <a href="docs/screenshots/calculator-en.png"><img src="docs/screenshots/calculator-en.png" alt="Calculator page with recommended DDR5-6000 timings and voltages for a Ryzen 9000" width="900"></a>
+</div>
 
-> **Fork não oficial / Unofficial fork.** Versão modificada por [PrimeBuild](https://github.com/PrimeBuild-pc) desde 2026-12-21, a partir da 1.3.0 do projeto original de Zeyh Tweaks: [zeyhcrazy/ZeyhDramTweaker](https://github.com/zeyhcrazy/ZeyhDramTweaker). As mudanças estão no [CHANGELOG](CHANGELOG.md).
->
-> Modified by PrimeBuild since 2026-12-21, based on version 1.3.0 of the original project by Zeyh Tweaks. It fixes DDR5 EXPO / XMP 3.0 profile voltages, makes DDR5 Manual guidance follow the SPD evidence, and adds Italian, Russian, Simplified Chinese and Japanese. Please report problems with this version here, not to the original author.
+> [!NOTE]
+> **Unofficial fork.** Modified by [PrimeBuild](https://github.com/PrimeBuild-pc) since 2026-12-21, based on version 1.3.0 of [zeyhcrazy/ZeyhDramTweaker](https://github.com/zeyhcrazy/ZeyhDramTweaker) by Zeyh Tweaks. Please report problems with this version [here](https://github.com/PrimeBuild-pc/ZeyhDramTweaker/issues), not to the original author.
 
-Calculadora de timings e tensões de RAM para Ryzen, do Zen 1 ao Zen 5, DDR4 e DDR5. Ela lê a memória do seu PC, compara o que está rodando com o recomendado, mede a latência em nanossegundos e já traz o TestMem5 para testar a estabilidade.
+> [!WARNING]
+> Changing timings and voltages is at your own risk. The values are a starting point: results depend on your memory, motherboard and processor, so always test stability. **DDR5 is beta**: reading the SPD and current timings was checked on a Ryzen 7 9700X, but the recommended DDR5 values have not been validated on real AM5 hardware.
 
-Grátis e de código aberto (GPL-3.0). Interface em português, inglês, italiano, russo, chinês simplificado e japonês.
+## What this fork changes
 
-![Calculadora](docs/screenshots/calculadora.png)
+- **Correct DDR5 profile voltages.** EXPO and XMP 3.0 voltages are now decoded correctly; a 1.35 V kit used to show as 1.295 V or 1.34 V.
+- **Safer DDR5 Manual mode.** It shows where each value comes from, uses the SPD profile only when all sticks are identical and rejects incomplete profiles.
+- **Clearer TestMem5 history.** Passed, failed, stopped and incomplete runs are kept apart.
+- **Four more languages:** Italian, Russian, Simplified Chinese and Japanese.
 
-*[English below](#english)*
-
-## O que ele faz
-
-- **Calcula timings e tensões** para Ryzen 1000 a 9000 (AM4 e AM5), DDR4 e DDR5, com perfis SAFE e FAST.
-- **Lê a memória do PC**: o chip de cada pente (B-die, Hynix, Micron...), os perfis XMP/EXPO gravados no SPD e os timings que o controlador está usando agora.
-- **Compara lado a lado**: a coluna "No PC" mostra o valor atual ao lado de cada recomendação, com setas para o que está mais apertado ou mais folgado.
-- **Tensão com começo e limite**: diz por onde começar e até onde subir se o teste der erro. Calibrada com kits G.Skill de fábrica.
-- **Mede a latência da RAM em ns**, com o mesmo método do AIDA64 (leituras aleatórias em blocos). Também mostra o pior caso, igual ao modo "Full Random" do AIDA.
-- **TestMem5 embutido** com os configs do anta777. O resultado aparece no app quando o teste termina.
-- **Copia os valores** em texto ou **salva uma imagem** com todas as tabelas, para mandar no Discord ou no WhatsApp.
-
-<p>
-  <img src="docs/screenshots/memoria.png" width="49%" alt="Minha memória: pentes, XMP/EXPO e timings rodando agora">
-  <img src="docs/screenshots/tensoes.png" width="49%" alt="Tensões com a coluna No PC">
-</p>
-<p><img src="docs/screenshots/latencia.png" width="320" alt="Latência da memória em ns"></p>
+The full list is in the [changelog](CHANGELOG.md) (in Portuguese).
 
 ## Download
 
-Baixe o `.zip` da versão mais nova na aba **[Releases](../../releases)**, extraia e abra o `ZeyhDramTweaker.exe`. Não precisa instalar nada além disso para usar a calculadora.
+1. Get the latest `.zip` from **[Releases](https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases/latest)**.
+2. Extract it and run `ZeyhDramTweaker.exe`. There is no installer, and .NET is included.
 
-**Requisitos**
-- Windows 10 ou 11, 64 bits.
-- Processador AMD Ryzen para ler a memória do PC. A calculadora funciona em qualquer PC.
-- Para **ler a memória do PC**, o app usa o [PawnIO](https://pawnio.eu), um driver gratuito e assinado, e pede administrador. Sem ele, todo o resto funciona.
+| To use | You need |
+|---|---|
+| Calculator and latency test | Windows 10 or 11, 64-bit |
+| Reading this PC's memory | An AMD Ryzen processor, the free signed [PawnIO](https://pawnio.eu) driver and administrator rights |
+| TestMem5 | Administrator rights |
 
-O Windows pode mostrar o aviso do SmartScreen na primeira vez, porque o executável não tem assinatura paga. O `.exe` de cada Release é compilado pelo próprio GitHub (veja a aba Actions) a partir deste código, e o hash SHA-256 vai junto.
+## Features
 
-## Como usar
+- **Timings and voltages** for Ryzen 1000 to 9000 on AM4 and AM5, with SAFE and FAST presets.
+- **Memory reading:** the chip on each stick, the XMP/EXPO profiles stored in the SPD and the timings running now.
+- **Side-by-side comparison:** the "This PC" column puts your current values next to the recommended ones, with arrows for tighter or looser.
+- **Voltages with a start and a limit:** where to begin and how far to go if a test fails, calibrated on factory G.Skill kits.
+- **RAM latency in ns:** block-random reads like AIDA64, plus the full-random worst case, with a history for before and after.
+- **TestMem5 included,** with configs by anta777, 1usmus, LMHz and Serj. Results show up in the app.
+- **Easy to share:** copy the values as text or save every table as an image.
 
-1. Na aba **Memória**, clique em **Ler memória do PC**. O app identifica os pentes e os timings atuais.
-2. Escolha um perfil XMP/EXPO do seu pente, ou escolha o perfil na **Calculadora**.
-3. Passe os valores para a BIOS, comece pela tensão indicada e teste com o **TestMem5** na aba **Testes**. Deu erro? Suba a tensão 0.01 V por vez até o máximo indicado, ou afrouxe um passo em tCL, tRCD ou tRFC.
-4. Meça a latência antes e depois para ver o ganho.
+## How to use it
 
-> **Aviso:** mexer em timings e tensões é por sua conta e risco. Sempre teste a estabilidade antes de usar no dia a dia. As recomendações são um ponto de partida, e o resultado varia com o pente, a placa-mãe e o processador. DDR5 ainda está em beta (não foi testado em hardware AM5 real).
+1. Open **Memory** and click **Read this PC's memory**. Without the driver, pick your processor and memory chip by hand in **Calculate**, or import a Thaiphoon Burner HTML report.
+2. Measure the latency in **Test**, so you have a "before" value.
+3. In **Calculate**, choose a profile and start with **SAFE**.
+4. Enter the values in the BIOS, using the suggested starting voltage. The app does not change them for you.
+5. Run **TestMem5** to the end. If it finds errors, raise the memory voltage by 0.01 V at a time, never above the maximum shown, or loosen tCL, tRCD or tRFC by one step. Then test again.
+6. Measure the latency again and compare.
 
-## Créditos
+## Screenshots
 
-- **Ryzen DRAM Calculator 1.7.3, de 1usmus.** As tabelas DDR4 e a fórmula do perfil Manual reproduzem o comportamento dele, obtidas por engenharia reversa. Nenhum código original está incluído. Zen 3, DDR5, as tensões, a leitura do PC, a latência e a interface são novos.
-- **TestMem5**, de Serj (freeware), com configs de anta777, 1usmus, LMHz e Serj, distribuídos sem alteração.
-- **PawnIO**, de namazso. Os módulos AMDFamily17, SmbusPIIX4 e RyzenSMU são LGPL-2.1.
-- Tensões calibradas com os perfis XMP/EXPO de fábrica de kits G.Skill.
+| Voltages, DDR5 | Memory page, DDR4 (Portuguese interface) |
+|---|---|
+| <a href="docs/screenshots/voltages-en.png"><img src="docs/screenshots/voltages-en.png" alt="Voltages tab with minimum, recommended and maximum values, and similar factory kits" width="440"></a> | <a href="docs/screenshots/memoria.png"><img src="docs/screenshots/memoria.png" alt="Memory page with the detected sticks, their XMP profile and the timings running now" width="440"></a> |
 
-Detalhes em [`src/ZeyhDramTweaker.Core/Data/THIRD-PARTY.txt`](src/ZeyhDramTweaker.Core/Data/THIRD-PARTY.txt).
+## FAQ
 
-## Compilar
+**Why does Windows SmartScreen show a warning?**<br>
+The executable is not code-signed. Each release is built by [GitHub Actions](https://github.com/PrimeBuild-pc/ZeyhDramTweaker/actions) from this repository and comes with a `.sha256` file. To check your download, compare it with the output of:
 
-Precisa do [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
+```powershell
+Get-FileHash .\ZeyhDramTweaker-*.zip -Algorithm SHA256
+```
 
-```bash
+**Does it work with Intel processors?**<br>
+You can open the calculator on any PC, but the recommendations and memory reading are for AMD Ryzen only.
+
+<a id="languages"></a>**Which languages are available?**<br>
+English, Portuguese, Italian, Russian, Simplified Chinese and Japanese. The app follows the Windows display language when it is supported and uses English otherwise. Change it in **Settings**, or start the app with `--lang en`, `pt`, `it`, `ru`, `zh-Hans` or `ja`.
+
+## Build from source
+
+You need the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
+
+```powershell
 dotnet build ZeyhDramTweaker.sln -c Release
+dotnet run --project tests/ZeyhDramTweaker.Verify -c Release
+```
+
+To create the single-file executable:
+
+```powershell
 dotnet publish src/ZeyhDramTweaker -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish
 ```
 
-`tests/ZeyhDramTweaker.Verify` confere as regras do app. A parte que compara com o 1.7.3 original precisa das execuções gravadas do programa original, que não fazem parte deste repositório; sem elas, essa parte é pulada.
+`Verify` checks the app's rules. Its comparison with the original 1.7.3 calculator is skipped, because the recorded runs it needs are not in this repository.
 
-## Licença
+## Credits
 
-[GPL-3.0](LICENSE). Pode usar, estudar, modificar e redistribuir, desde que a versão redistribuída continue com o código aberto e com os créditos.
+- **[Zeyh Tweaks](https://github.com/zeyhcrazy/ZeyhDramTweaker):** the original Zeyh DRAM Tweaker.
+- **Ryzen DRAM Calculator 1.7.3 by 1usmus:** the DDR4 tables and the Manual formula reproduce its behaviour through reverse engineering. No original code is included. Zen 3, DDR5, voltages, memory reading, latency and the interface are new.
+- **TestMem5 by Serj** (freeware), with the configs listed above, distributed unchanged.
+- **PawnIO by namazso:** the AMDFamily17, SmbusPIIX4 and RyzenSMU modules are LGPL-2.1.
 
----
+Details are in [THIRD-PARTY.txt](src/ZeyhDramTweaker.Core/Data/THIRD-PARTY.txt).
 
-## English
+## License
 
-Zeyh DRAM Tweaker is a RAM timing and voltage calculator for AMD Ryzen, Zen 1 to Zen 5, DDR4 and DDR5. It reads the memory in your PC (chip, XMP/EXPO, timings running now), shows them next to the recommendation, measures memory latency in ns with AIDA64's method (block-random reads, plus the full-random worst case), and ships TestMem5 with anta777's configs.
-
-- Download the latest `.zip` from **[Releases](../../releases)**. Windows 10/11 x64.
-- Reading the PC's memory needs the free, signed [PawnIO](https://pawnio.eu) driver and administrator rights. Everything else works without it.
-- Interface languages are Portuguese, English, Italian, Russian, Simplified Chinese and Japanese. Use Settings or launch with `--lang pt|en|it|ru|zh-Hans|ja` (for example, `--lang it`). The app starts in a supported Windows display language or English.
-- DDR4 tables and the Manual formula reproduce Ryzen DRAM Calculator 1.7.3 by 1usmus (reverse engineered, no original code included). DDR5 is beta.
-- Changing timings and voltages is at your own risk. Always test stability.
-- License: GPL-3.0.
+[GPL-3.0](LICENSE). You can use, study, modify and redistribute it, as long as redistributed versions stay open source and keep the credits.
