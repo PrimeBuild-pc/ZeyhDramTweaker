@@ -182,10 +182,30 @@ foreach (var (dir, manual) in new[] { ("", false), ("manual", true), ("manual-fu
             Fail($"report placeholders in {lang}: {facts}");
     }
     foreach (var (tag, expected) in new[] { ("PT-br", "pt"), ("it-IT", "it"), ("ru-RU", "ru"), ("zh-CN", "zh-Hans"),
-        ("ZH-hans-sg", "zh-Hans"), ("ja-JP", "ja"), ("zh-TW", "en"), ("xx", "en") })
+        ("ZH-hans-sg", "zh-Hans"), ("ja-JP", "ja"), ("es-ES", "es"), ("de-AT", "de"), ("fr-CA", "fr"), ("pl-PL", "pl"), ("ko-KR", "ko"),
+        ("zh", "zh-Hans"), ("zh-SG", "zh-Hans"), ("zh-Hans-HK", "zh-Hans"),
+        ("zh-TW", "zh-Hant"), ("zh-HK", "zh-Hant"), ("zh-MO", "zh-Hant"), ("zh-Hant", "zh-Hant"), ("ZH-hant-tw", "zh-Hant"), ("xx", "en") })
     {
         loc.Language = tag;
         if (loc.Language != expected) Fail($"language {tag} resolved to {loc.Language}, expected {expected}");
+    }
+    // every table mirrors the English one: same keys, no empty text, same format placeholders
+    var tables = (Dictionary<string, Dictionary<string, string>>)typeof(Loc)
+        .GetField("Tables", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetValue(null)!;
+    static string Placeholders(string s) => string.Join(" ", System.Text.RegularExpressions.Regex.Matches(s, @"\{\d+[^{}]*\}")
+        .Select(m => m.Value).Distinct().Order());
+    var english = tables["en"];
+    foreach (var (lang, _) in Loc.Languages)
+    {
+        if (!tables.TryGetValue(lang, out var table)) { Fail($"no table for {lang}"); continue; }
+        foreach (var k in english.Keys.Except(table.Keys)) Fail($"{lang} lacks key '{k}'");
+        foreach (var k in table.Keys.Except(english.Keys)) Fail($"{lang} has extra key '{k}'");
+        foreach (var (k, text) in table)
+        {
+            if (string.IsNullOrWhiteSpace(text)) Fail($"{lang} empty string '{k}'");
+            if (english.TryGetValue(k, out var source) && Placeholders(text) != Placeholders(source))
+                Fail($"{lang} placeholders of '{k}': '{Placeholders(text)}' instead of '{Placeholders(source)}'");
+        }
     }
     var export5 = Calculator.Calculate(new CalcInput { Platform = Platform.Zen4, MTs = 6000, IcId = "ddr5-hynix-a16", Profile = Profile.Standard });
     var export4 = Calculator.Calculate(new CalcInput());
@@ -197,7 +217,7 @@ foreach (var (dir, manual) in new[] { ("", false), ("manual", true), ("manual-fu
     var russian = ZeyhDramTweaker.Core.Export.TextExport.Build(export4);
     if (!export4.Ok || !russian.Contains("Основные тайминги")) Fail("Russian DDR4 export missing localized heading");
     loc.Language = "en";
-    Console.WriteLine($"[{(failures == before ? "OK" : "FAIL")}] localization: {keys.Count} keys emitted by the engines, six locales, aliases, report arguments, DDR4 and DDR5 text exports");
+    Console.WriteLine($"[{(failures == before ? "OK" : "FAIL")}] localization: {keys.Count} keys emitted by the engines, {Loc.Languages.Count} locales, same keys and placeholders, aliases, report arguments, DDR4 and DDR5 text exports");
 }
 
 // ------------------------------------------------------------------ 7: Thaiphoon import

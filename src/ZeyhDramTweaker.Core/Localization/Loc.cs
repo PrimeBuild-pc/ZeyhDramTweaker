@@ -12,6 +12,8 @@ public sealed partial class Loc : INotifyPropertyChanged
     {
         ("pt", "Português"), ("en", "English"), ("it", "Italiano"),
         ("ru", "Русский"), ("zh-Hans", "简体中文"), ("ja", "日本語"),
+        ("es", "Español"), ("de", "Deutsch"), ("fr", "Français"),
+        ("pl", "Polski"), ("ko", "한국어"), ("zh-Hant", "繁體中文"),
     });
 
     public static Loc Instance { get; } = new();
@@ -24,8 +26,10 @@ public sealed partial class Loc : INotifyPropertyChanged
         var parts = tag.Split('-');
         if (parts[0].Equals("zh", StringComparison.OrdinalIgnoreCase))
         {
-            if (parts.Length == 1 || parts[1].ToLowerInvariant() is "hans" or "cn" or "sg")
-                return "zh-Hans";
+            // An explicit script wins over the region (zh-Hans-HK is Simplified).
+            var sub = parts.Length == 1 ? "" : parts[1].ToLowerInvariant();
+            if (sub is "" or "hans" or "cn" or "sg") return "zh-Hans";
+            if (sub is "hant" or "tw" or "hk" or "mo") return "zh-Hant";
             return "en";
         }
         foreach (var (code, _) in Languages)
@@ -88,5 +92,11 @@ public sealed partial class Loc : INotifyPropertyChanged
         ["ru"] = Ru(),
         ["zh-Hans"] = ZhHans(),
         ["ja"] = Ja(),
+        ["es"] = Es(),
+        ["de"] = De(),
+        ["fr"] = Fr(),
+        ["pl"] = Pl(),
+        ["ko"] = Ko(),
+        ["zh-Hant"] = ZhHant(),
     };
 }

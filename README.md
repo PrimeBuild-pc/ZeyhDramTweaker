@@ -12,7 +12,7 @@
   <p>
     <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
     <img alt=".NET 9" src="https://img.shields.io/badge/.NET-9-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
-    <a href="#languages"><img alt="Six interface languages" src="https://img.shields.io/badge/UI%20languages-6-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
+    <a href="#languages"><img alt="Twelve interface languages" src="https://img.shields.io/badge/UI%20languages-12-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
     <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/badge/license-GPLv3-2ea44f?style=plastic"></a>
   </p>
   <p><a href="#download">Download</a> · <a href="#features">Features</a> · <a href="#how-to-use-it">How to use it</a> · <a href="#screenshots">Screenshots</a> · <a href="#faq">FAQ</a> · <a href="#build-from-source">Build</a> · <a href="#credits">Credits</a></p>
@@ -31,9 +31,9 @@
 - **Correct DDR5 profile voltages.** EXPO and XMP 3.0 voltages are now decoded correctly; a 1.35 V kit used to show as 1.295 V or 1.34 V.
 - **Safer DDR5 Manual mode.** It shows where each value comes from, uses the SPD profile only when all sticks are identical and rejects incomplete profiles.
 - **Clearer TestMem5 history.** Passed, failed, stopped and incomplete runs are kept apart.
-- **Four more languages:** Italian, Russian, Simplified Chinese and Japanese.
+- **Ten more languages:** Italian, Russian, Simplified Chinese, Japanese, Spanish, German, French, Polish, Korean and Traditional Chinese.
 
-The full list is in the [changelog](CHANGELOG.md) (in Portuguese).
+The full list is in the [changelog](CHANGELOG.md).
 
 ## Download
 
@@ -84,7 +84,7 @@ Get-FileHash .\ZeyhDramTweaker-*.zip -Algorithm SHA256
 You can open the calculator on any PC, but the recommendations and memory reading are for AMD Ryzen only.
 
 <a id="languages"></a>**Which languages are available?**<br>
-English, Portuguese, Italian, Russian, Simplified Chinese and Japanese. The app follows the Windows display language when it is supported and uses English otherwise. Change it in **Settings**, or start the app with `--lang en`, `pt`, `it`, `ru`, `zh-Hans` or `ja`.
+English, Portuguese, Italian, Russian, Simplified Chinese, Japanese, Spanish, German, French, Polish, Korean and Traditional Chinese. The app follows the Windows display language when it is supported and uses English otherwise. Change it in **Settings**, or start the app with `--lang en`, `pt`, `it`, `ru`, `zh-Hans`, `ja`, `es`, `de`, `fr`, `pl`, `ko` or `zh-Hant`. Translation corrections are welcome through [Issues](https://github.com/PrimeBuild-pc/ZeyhDramTweaker/issues).
 
 ## Build from source
 

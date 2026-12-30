@@ -1,10 +1,10 @@
 # Zeyh DRAM Tweaker (PrimeBuild fork)
 
-> **Fork não oficial.** Versão modificada por [PrimeBuild](https://github.com/PrimeBuild-pc) desde 2026-12-21, a partir da 1.3.0 do projeto original de Zeyh Tweaks: [zeyhcrazy/ZeyhDramTweaker](https://github.com/zeyhcrazy/ZeyhDramTweaker). As mudanças estão no [CHANGELOG](CHANGELOG.md). Problemas com esta versão devem ser relatados [aqui](https://github.com/PrimeBuild-pc/ZeyhDramTweaker/issues), não ao autor original.
+> **Fork não oficial.** Versão modificada por [PrimeBuild](https://github.com/PrimeBuild-pc) desde 2026-12-21, a partir da 1.3.0 do projeto original de Zeyh Tweaks: [zeyhcrazy/ZeyhDramTweaker](https://github.com/zeyhcrazy/ZeyhDramTweaker). As mudanças estão no [CHANGELOG](CHANGELOG.md) (em inglês). Problemas com esta versão devem ser relatados [aqui](https://github.com/PrimeBuild-pc/ZeyhDramTweaker/issues), não ao autor original.
 
 Calculadora de timings e tensões de RAM para Ryzen, do Zen 1 ao Zen 5, DDR4 e DDR5. Ela lê a memória do seu PC, compara o que está rodando com o recomendado, mede a latência em nanossegundos e já traz o TestMem5 para testar a estabilidade.
 
-Grátis e de código aberto (GPL-3.0). Interface em português, inglês, italiano, russo, chinês simplificado e japonês.
+Grátis e de código aberto (GPL-3.0). Interface em 12 idiomas: português, inglês, italiano, russo, chinês simplificado, japonês, espanhol, alemão, francês, polonês, coreano e chinês tradicional. Correções de tradução são bem-vindas pelas [Issues](https://github.com/PrimeBuild-pc/ZeyhDramTweaker/issues).
 
 ![Calculadora](docs/screenshots/calculadora.png)
 

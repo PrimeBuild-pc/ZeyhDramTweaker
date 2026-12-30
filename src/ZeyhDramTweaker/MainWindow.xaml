@@ -798,7 +798,7 @@
                                 <StackPanel>
                                     <TextBlock Text="{Binding [set.credits], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource CardTitle}" Margin="0,0,0,8"/>
                                     <TextBlock Text="{Binding [set.credits.body], Source={x:Static loc:Loc.Instance}}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" LineHeight="20" FontSize="13"/>
-                                    <TextBlock Text="Zeyh DRAM Tweaker 1.4 (PrimeBuild fork)" Style="{StaticResource Muted}" Margin="0,12,0,0"/>
+                                    <TextBlock Text="Zeyh DRAM Tweaker 1.5 (PrimeBuild fork)" Style="{StaticResource Muted}" Margin="0,12,0,0"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
