@@ -21,6 +21,9 @@ Grátis e de código aberto (GPL-3.0). Interface em 12 idiomas: português, ingl
 - **Copia os valores** em texto ou **salva uma imagem** com todas as tabelas, para mandar no Discord ou no WhatsApp.
 
 <p>
+  <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases/latest"><img src="docs/download.pt-BR.svg" alt="Baixar o ZeyhDramTweaker para Windows (versão mais recente)" width="300" height="60"></a>
+</p>
+<p>
   <img src="docs/screenshots/memoria.png" width="49%" alt="Minha memória: pentes, XMP/EXPO e timings rodando agora">
   <img src="docs/screenshots/tensoes.png" width="49%" alt="Tensões com a coluna No PC">
 </p>
