@@ -28,6 +28,7 @@
 
 ## What this fork changes
 
+- **Automatic memory detection.** Chip, rank, number of sticks and speed are filled in at startup, and the app says when the chip is only an estimate.
 - **Correct DDR5 profile voltages.** EXPO and XMP 3.0 voltages are now decoded correctly; a 1.35 V kit used to show as 1.295 V or 1.34 V.
 - **Safer DDR5 Manual mode.** It shows where each value comes from, uses the SPD profile only when all sticks are identical and rejects incomplete profiles.
 - **Clearer TestMem5 history.** Passed, failed, stopped and incomplete runs are kept apart.

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.0 (PrimeBuild fork, 2026-12-30)
 - When the app runs as administrator with PawnIO installed, it reads the memory on its own at startup and fills in the chip, rank, number of sticks and speed. Options given on the command line and anything you change meanwhile are kept.
 - Without administrator rights or the driver, the rank now comes from Windows when every stick reports the same value.
 - A line under the memory chip field says whether the chip was read from the module, is an estimate or was not read yet, with a button to read it or to get PawnIO.
