@@ -3,17 +3,20 @@
   <h1>Zeyh DRAM Tweaker (PrimeBuild fork)</h1>
   <p><strong>Free, open-source RAM timing and voltage calculator for AMD Ryzen, from Zen 1 to Zen 5, DDR4 and DDR5.</strong><br>It reads the memory in your PC, compares it with the recommended values and helps you test the result.</p>
   <p>
-    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ZeyhDramTweaker?style=plastic&amp;logo=github"></a>
-    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ZeyhDramTweaker/total?style=plastic&amp;logo=github&amp;label=downloads&amp;color=2ea44f"></a>
-    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ZeyhDramTweaker/build.yml?branch=main&amp;style=plastic&amp;logo=githubactions&amp;label=build"></a>
-    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ZeyhDramTweaker?style=plastic&amp;logo=github"></a>
-    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/Discord-Prime%20Build-5865F2?style=plastic&amp;logo=discord&amp;logoColor=white"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases/latest"><img src="docs/download.svg" alt="Download ZeyhDramTweaker for Windows (latest release)" width="300" height="60"></a>
   </p>
   <p>
-    <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=plastic&amp;logo=windows&amp;logoColor=white">
-    <img alt=".NET 9" src="https://img.shields.io/badge/.NET-9-512BD4?style=plastic&amp;logo=dotnet&amp;logoColor=white">
-    <a href="#languages"><img alt="Twelve interface languages" src="https://img.shields.io/badge/UI%20languages-12-5B5FC7?style=plastic&amp;logo=googletranslate&amp;logoColor=white"></a>
-    <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/badge/license-GPLv3-2ea44f?style=plastic"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/PrimeBuild-pc/ZeyhDramTweaker?logo=github&amp;style=flat-square&amp;labelColor=202020&amp;color=ffc820&amp;logoColor=ffc820"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/PrimeBuild-pc/ZeyhDramTweaker/total?logo=github&amp;label=downloads&amp;style=flat-square&amp;labelColor=202020&amp;color=ffc820&amp;logoColor=ffc820"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/PrimeBuild-pc/ZeyhDramTweaker/build.yml?branch=main&amp;logo=githubactions&amp;label=build&amp;style=flat-square&amp;labelColor=202020&amp;logoColor=ffc820"></a>
+    <a href="https://github.com/PrimeBuild-pc/ZeyhDramTweaker/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/PrimeBuild-pc/ZeyhDramTweaker?logo=github&amp;style=flat-square&amp;labelColor=202020&amp;color=ffc820&amp;logoColor=ffc820"></a>
+    <a href="https://discord.gg/FCKQz3yXA4"><img alt="Join the Prime Build Discord" src="https://img.shields.io/badge/Discord-Prime%20Build-5865F2?logo=discord&amp;style=flat-square&amp;labelColor=202020&amp;color=ffc820&amp;logoColor=ffc820"></a>
+  </p>
+  <p>
+    <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&amp;style=flat-square&amp;labelColor=202020&amp;color=ffc820&amp;logoColor=ffc820">
+    <img alt=".NET 9" src="https://img.shields.io/badge/.NET-9-512BD4?logo=dotnet&amp;style=flat-square&amp;labelColor=202020&amp;color=ffc820&amp;logoColor=ffc820">
+    <a href="#languages"><img alt="Twelve interface languages" src="https://img.shields.io/badge/UI%20languages-12-5B5FC7?logo=googletranslate&amp;style=flat-square&amp;labelColor=202020&amp;color=ffc820&amp;logoColor=ffc820"></a>
+    <a href="LICENSE"><img alt="GPL v3 license" src="https://img.shields.io/badge/license-GPLv3-2ea44f?style=flat-square&labelColor=202020&color=ffc820"></a>
   </p>
   <p><a href="#download">Download</a> · <a href="#features">Features</a> · <a href="#how-to-use-it">How to use it</a> · <a href="#screenshots">Screenshots</a> · <a href="#faq">FAQ</a> · <a href="#build-from-source">Build</a> · <a href="#credits">Credits</a></p>
   <p><a href="README.pt-BR.md">Leia em português</a></p>
