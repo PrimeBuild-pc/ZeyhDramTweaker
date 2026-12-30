@@ -13,11 +13,13 @@ public sealed record Metric(string Label, string Value, string? Sub = null);
 public sealed record Gauge(string Label, string Value, string? Sub, double Level)
 {
     public double BarHeight => Math.Clamp(Level, 0.06, 1) * 46;
+    public override string ToString() => $"{Label}: {Value}";   // name read by screen readers
 }
 
 public sealed class TabViewModel(string header, List<SectionViewModel> sections, List<NoticeViewModel>? notes = null)
 {
     public string Header { get; } = header;
+    public override string ToString() => Header;   // name read by screen readers
     public List<SectionViewModel> Sections { get; } = sections;
     public List<NoticeViewModel> Notes { get; } = notes ?? new();
 }

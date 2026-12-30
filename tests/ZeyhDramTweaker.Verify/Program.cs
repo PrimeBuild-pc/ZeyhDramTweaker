@@ -446,10 +446,15 @@ foreach (var (dir, manual) in new[] { ("", false), ("manual", true), ("manual-fu
     // one spelling for termination values, whatever wrote them
     foreach (var (raw, shown) in new[] { ("(48)RZQ/5", "RZQ/5 (48)"), ("(34)RZQ/7", "RZQ/7 (34)"), ("RZQ/5 (48)", "RZQ/5 (48)"), ("OFF", "Off"), ("Off", "Off"), ("Hi-Z", "Hi-Z"), ("36.9", "36.9"), ("1.150", "1.15"), ("1.125", "1.125"), ("1.000", "1.00"), ("34.30", "34.30") })
         if (Loc.Display(raw) != shown) Fail($"Display({raw}) = {Loc.Display(raw)}");
-    // no PT/EN text mixes a decimal comma into voltages, and DDR5 voltages use the DDR4 two-decimal style
-    foreach (var lang in new[] { "pt", "en" })
+    // chips without a Zen 3 extrapolation limit report the original data's ceiling, not 0
+    var over = Calculator.Calculate(new CalcInput { Platform = Platform.Zen3, IcId = "hynix-afr", MTs = 4000 });
+    if (over.Notices.FirstOrDefault(n => n.Key == "err.zen3.ceiling") is not { } ceiling || !Equals(ceiling.Args[0], 3866)) Fail("Zen 3 ceiling message should say 3866");
+    // no text mixes a decimal comma into voltages: inserted values always use a dot; and DDR5 voltages use the DDR4 two-decimal style
+    foreach (var (lang, _) in Loc.Languages)
     {
         Loc.Instance.Language = lang;
+        foreach (var (k, text) in ((Dictionary<string, Dictionary<string, string>>)typeof(Loc).GetField("Tables", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetValue(null)!)[lang])
+            if (System.Text.RegularExpressions.Regex.IsMatch(text, @"\d,\d+\s?[VВ]")) Fail($"{lang} decimal comma in '{k}'");
         var r5 = Ddr5Engine.Calculate(new CalcInput { Platform = Platform.Zen5, IcId = "ddr5-hynix-a16", Preset = Preset.Fast, Profile = Profile.Standard, Ranks = 1, Dimms = 2, MTs = 8000 });
         foreach (var n in r5.Notices)
             if (System.Text.RegularExpressions.Regex.IsMatch(Loc.Instance.Notice(n), @"\d,\d+ V")) Fail($"{lang} decimal comma: {Loc.Instance.Notice(n)}");

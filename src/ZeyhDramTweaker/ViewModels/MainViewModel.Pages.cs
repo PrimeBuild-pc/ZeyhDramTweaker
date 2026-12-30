@@ -10,7 +10,10 @@ using ZeyhDramTweaker.Core.Test;
 
 namespace ZeyhDramTweaker.ViewModels;
 
-public sealed record NavItem(string Glyph, string Label);
+public sealed record NavItem(string Glyph, string Label)
+{
+    public override string ToString() => Label;   // name read by screen readers
+}
 
 public sealed class Tm5SessionViewModel(Tm5Session s, bool showSource = true)
 {
@@ -150,8 +153,12 @@ public sealed partial class MainViewModel
         StartTm5Command = new RelayCommand(StartTm5);
         OpenTm5FolderCommand = new RelayCommand(() =>
         {
-            Tm5Service.EnsureExtracted();
-            System.Diagnostics.Process.Start("explorer.exe", Tm5Service.Root);
+            try
+            {
+                Tm5Service.EnsureExtracted();
+                System.Diagnostics.Process.Start("explorer.exe", Tm5Service.Root);
+            }
+            catch (Exception ex) { Tm5Status = ex.Message; }   // files blocked by an antivirus, full disk...
         });
         AddTm5FolderCommand = new RelayCommand(AddTm5Folder);
         MeasureLatencyCommand = new RelayCommand(() => _ = MeasureLatency(), _ => !IsMeasuring);

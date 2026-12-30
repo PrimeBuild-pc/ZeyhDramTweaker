@@ -95,7 +95,7 @@ public static class Ddr4Engine
         {
             if (f > Zen3Ceiling(input.IcId, apu))
             {
-                res.Notices.Add(new Notice(NoticeLevel.Error, "err.zen3.ceiling", Zen3Ceiling(input.IcId, apu)));
+                res.Notices.Add(new Notice(NoticeLevel.Error, "err.zen3.ceiling", Math.Max(Zen3Ceiling(input.IcId, apu), OriginalCeiling)));
                 return new CalcResult { Ok = false, Input = input, EffectiveMTs = f, Notices = { res.Notices[0] } };
             }
             // highest frequency the original supports for this exact combination

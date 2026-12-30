@@ -58,7 +58,7 @@ The full list is in the [changelog](CHANGELOG.md).
 
 ## How to use it
 
-1. Open **Memory** and click **Read this PC's memory**. Without the driver, pick your processor and memory chip by hand in **Calculate**, or import a Thaiphoon Burner HTML report.
+1. Open **Memory** and click **Read memory from PC**. Without the driver, pick your processor and memory chip by hand in **Calculate**, or import a Thaiphoon Burner HTML report.
 2. Measure the latency in **Test**, so you have a "before" value.
 3. In **Calculate**, choose a profile and start with **SAFE**.
 4. Enter the values in the BIOS, using the suggested starting voltage. The app does not change them for you.

@@ -88,8 +88,12 @@ public partial class MainWindow : Window
     {
         var dlg = new SaveFileDialog { Filter = "PNG (*.png)|*.png", FileName = "zeyh-dram-tweaker.png" };
         if (dlg.ShowDialog(this) != true) return;
-        File.WriteAllBytes(dlg.FileName, RenderReport(2.0));
-        Vm.Status = Loc.Instance.Format("ui.saved", dlg.FileName);
+        try
+        {
+            File.WriteAllBytes(dlg.FileName, RenderReport(2.0));
+            Vm.Status = Loc.Instance.Format("ui.saved", dlg.FileName);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Vm.Status = ex.Message; }
     }
 
     /// <summary>The whole recommendation (every tab, not just the visible one) laid out as one sheet.</summary>

@@ -256,7 +256,7 @@
                                         </ItemsControl>
                                     </StackPanel>
 
-                                    <Button Command="{Binding GoMemoryCommand}" Style="{StaticResource SecondaryButton}" Margin="0,22,0,0" HorizontalContentAlignment="Left">
+                                    <Button AutomationProperties.Name="{Binding [mem.read.title], Source={x:Static loc:Loc.Instance}}" Command="{Binding GoMemoryCommand}" Style="{StaticResource SecondaryButton}" Margin="0,22,0,0" HorizontalContentAlignment="Left">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="&#xE964;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,1,10,0"/>
                                             <TextBlock Text="{Binding [mem.read.title], Source={x:Static loc:Loc.Instance}}"/>
@@ -335,19 +335,19 @@
 
                                     <!-- actions wrap to a second line instead of being cut off on a narrow window -->
                                     <WrapPanel x:Name="HeroButtons" Grid.Row="3" Grid.ColumnSpan="3" Margin="0,18,0,-8">
-                                        <Button Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource PrimaryButton}" ToolTip="Ctrl+Shift+C" Margin="0,0,8,8">
+                                        <Button AutomationProperties.Name="{Binding [hero.copy], Source={x:Static loc:Loc.Instance}}" Command="{Binding DataContext.CopyCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource PrimaryButton}" ToolTip="Ctrl+Shift+C" Margin="0,0,8,8">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE8C8;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,1,8,0"/>
                                                 <TextBlock Text="{Binding [hero.copy], Source={x:Static loc:Loc.Instance}}"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Command="{Binding DataContext.SavePngCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                                        <Button AutomationProperties.Name="{Binding [hero.png], Source={x:Static loc:Loc.Instance}}" Command="{Binding DataContext.SavePngCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xEB9F;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,1,8,0"/>
                                                 <TextBlock Text="{Binding [hero.png], Source={x:Static loc:Loc.Instance}}"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Command="{Binding DataContext.GoTestCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                                        <Button AutomationProperties.Name="{Binding [hero.test], Source={x:Static loc:Loc.Instance}}" Command="{Binding DataContext.GoTestCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,1,8,0"/>
                                                 <TextBlock Text="{Binding [hero.test], Source={x:Static loc:Loc.Instance}}"/>
@@ -396,7 +396,7 @@
                                         <TextBlock Text="{Binding EmptyHint}" Style="{StaticResource Muted}" FontSize="13" TextWrapping="Wrap" Margin="0,10,0,0"
                                                    Visibility="{Binding EmptyHint, Converter={StaticResource NullCollapsed}}"/>
                                         <WrapPanel Margin="0,18,0,0" Visibility="{Binding NeedsValues, Converter={StaticResource Vis}}">
-                                            <Button Command="{Binding DataContext.ReadFromCalcCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8">
+                                            <Button AutomationProperties.Name="{Binding [ui.readMem], Source={x:Static loc:Loc.Instance}}" Command="{Binding DataContext.ReadFromCalcCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,1,10,0"
                                                                Visibility="{Binding DataContext.IsAdmin, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource NotVis}}"/>
@@ -405,7 +405,7 @@
                                                     <TextBlock Text="{Binding [ui.readMem], Source={x:Static loc:Loc.Instance}}"/>
                                                 </StackPanel>
                                             </Button>
-                                            <Button Command="{Binding DataContext.ImportCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                                            <Button AutomationProperties.Name="{Binding [ui.importTp.link], Source={x:Static loc:Loc.Instance}}" Command="{Binding DataContext.ImportCommand, RelativeSource={RelativeSource AncestorType=Window}}" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE8E5;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,1,8,0"/>
                                                     <TextBlock Text="{Binding [ui.importTp.link], Source={x:Static loc:Loc.Instance}}"/>
@@ -448,7 +448,7 @@
                                         <TextBlock Text="{Binding [mem.read.title], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource CardTitle}" FontSize="16"/>
                                         <TextBlock Text="{Binding [mem.read.body], Source={x:Static loc:Loc.Instance}}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="20" FontSize="13" MaxWidth="640" HorizontalAlignment="Left"/>
                                         <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontSize="13" Margin="0,10,0,0" Visibility="{Binding Status, Converter={StaticResource NullCollapsed}}"/>
-                                        <Button Command="{Binding ImportCommand}" Style="{StaticResource QuietButton}" HorizontalAlignment="Left" Margin="-10,8,0,0">
+                                        <Button AutomationProperties.Name="{Binding [mem.thaiphoon], Source={x:Static loc:Loc.Instance}}" Command="{Binding ImportCommand}" Style="{StaticResource QuietButton}" HorizontalAlignment="Left" Margin="-10,8,0,0">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE8E5;" FontFamily="{StaticResource Icons}" FontSize="13" Margin="0,1,8,0"/>
                                                 <TextBlock Text="{Binding [mem.thaiphoon], Source={x:Static loc:Loc.Instance}}"/>
@@ -457,7 +457,7 @@
                                     </StackPanel>
                                     <!-- first read: the main action; once read: a quieter "read again" with the time of the last read -->
                                     <StackPanel Grid.Column="2" VerticalAlignment="Top">
-                                        <Button Command="{Binding ReadPcCommand}" Style="{StaticResource PrimaryButton}" MinWidth="220" Padding="22,11"
+                                        <Button AutomationProperties.Name="{Binding [ui.readMem], Source={x:Static loc:Loc.Instance}}" Command="{Binding ReadPcCommand}" Style="{StaticResource PrimaryButton}" MinWidth="220" Padding="22,11"
                                                 IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}" Visibility="{Binding HasRead, Converter={StaticResource NotVis}}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,1,10,0" Visibility="{Binding IsAdmin, Converter={StaticResource NotVis}}"/>
@@ -465,7 +465,7 @@
                                                 <TextBlock Text="{Binding [ui.readMem], Source={x:Static loc:Loc.Instance}}"/>
                                             </StackPanel>
                                         </Button>
-                                        <Button Command="{Binding ReadPcCommand}" Style="{StaticResource SecondaryButton}" MinWidth="180" Padding="18,9" HorizontalAlignment="Right"
+                                        <Button AutomationProperties.Name="{Binding [ui.readAgain], Source={x:Static loc:Loc.Instance}}" Command="{Binding ReadPcCommand}" Style="{StaticResource SecondaryButton}" MinWidth="180" Padding="18,9" HorizontalAlignment="Right"
                                                 IsEnabled="{Binding IsBusy, Converter={StaticResource Not}}" Visibility="{Binding HasRead, Converter={StaticResource Vis}}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="15" Margin="0,1,10,0" Visibility="{Binding IsAdmin, Converter={StaticResource NotVis}}"/>
@@ -507,7 +507,7 @@
                                                     <ItemsControl ItemsSource="{Binding Profiles}" Focusable="False">
                                                         <ItemsControl.ItemTemplate>
                                                             <DataTemplate DataType="{x:Type vm:ProfileViewModel}">
-                                                                <Button Command="{Binding Apply}" CommandParameter="{Binding}" Style="{StaticResource SecondaryButton}" Padding="12,8" Margin="0,0,0,6" HorizontalContentAlignment="Stretch">
+                                                                <Button AutomationProperties.Name="{Binding Name}" Command="{Binding Apply}" CommandParameter="{Binding}" Style="{StaticResource SecondaryButton}" Padding="12,8" Margin="0,0,0,6" HorizontalContentAlignment="Stretch">
                                                                     <Grid>
                                                                         <Grid.ColumnDefinitions>
                                                                             <ColumnDefinition Width="*"/>
@@ -537,7 +537,7 @@
                             <Border Style="{StaticResource Card}" Margin="0,12,0,0" Visibility="{Binding HasCurrent, Converter={StaticResource Vis}}">
                                 <StackPanel>
                                     <DockPanel>
-                                        <Button DockPanel.Dock="Right" Command="{Binding GoCalcCommand}" Style="{StaticResource SecondaryButton}">
+                                        <Button AutomationProperties.Name="{Binding [mem.current.compare], Source={x:Static loc:Loc.Instance}}" DockPanel.Dock="Right" Command="{Binding GoCalcCommand}" Style="{StaticResource SecondaryButton}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE8EF;" FontFamily="{StaticResource Icons}" FontSize="14" Margin="0,1,8,0"/>
                                                 <TextBlock Text="{Binding [mem.current.compare], Source={x:Static loc:Loc.Instance}}"/>
@@ -624,7 +624,7 @@
                                         <TextBlock Text="{Binding [lat.note], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,12,0,0" MaxWidth="720" HorizontalAlignment="Left"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="2" VerticalAlignment="Top">
-                                        <Button Command="{Binding MeasureLatencyCommand}" Style="{StaticResource PrimaryButton}" MinWidth="190" Padding="22,11">
+                                        <Button AutomationProperties.Name="{Binding [lat.run], Source={x:Static loc:Loc.Instance}}" Command="{Binding MeasureLatencyCommand}" Style="{StaticResource PrimaryButton}" MinWidth="190" Padding="22,11">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icons}" FontSize="14" Margin="0,1,10,0"/>
                                                 <TextBlock Text="{Binding [lat.run], Source={x:Static loc:Loc.Instance}}"/>
@@ -657,13 +657,13 @@
                                         <TextBlock Text="{Binding [tm5.config], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}" Margin="0,18,0,6"/>
                                         <StackPanel Orientation="Horizontal">
                                             <ComboBox ItemsSource="{Binding Tm5Configs}" SelectedItem="{Binding SelectedTm5Config}" Width="280" AutomationProperties.Name="{Binding [tm5.config], Source={x:Static loc:Loc.Instance}}"/>
-                                            <Button Command="{Binding StartTm5Command}" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0" MinWidth="190">
+                                            <Button AutomationProperties.Name="{Binding [tm5.start], Source={x:Static loc:Loc.Instance}}" Command="{Binding StartTm5Command}" Style="{StaticResource PrimaryButton}" Margin="12,0,0,0" MinWidth="190">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icons}" FontSize="14" Margin="0,1,10,0"/>
                                                     <TextBlock Text="{Binding [tm5.start], Source={x:Static loc:Loc.Instance}}"/>
                                                 </StackPanel>
                                             </Button>
-                                            <Button Command="{Binding OpenTm5FolderCommand}" Style="{StaticResource QuietButton}" Margin="8,0,0,0">
+                                            <Button AutomationProperties.Name="{Binding [tm5.folder], Source={x:Static loc:Loc.Instance}}" Command="{Binding OpenTm5FolderCommand}" Style="{StaticResource QuietButton}" Margin="8,0,0,0">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="&#xE838;" FontFamily="{StaticResource Icons}" FontSize="14" Margin="0,1,8,0"/>
                                                     <TextBlock Text="{Binding [tm5.folder], Source={x:Static loc:Loc.Instance}}"/>
@@ -703,7 +703,7 @@
                             <Border Style="{StaticResource Card}" Margin="0,12,0,0">
                                 <StackPanel>
                                     <DockPanel Margin="0,0,0,10">
-                                        <Button DockPanel.Dock="Right" Command="{Binding AddTm5FolderCommand}" Style="{StaticResource QuietButton}" VerticalAlignment="Top" Margin="12,-6,-10,0">
+                                        <Button AutomationProperties.Name="{Binding [tm5.addfolder], Source={x:Static loc:Loc.Instance}}" DockPanel.Dock="Right" Command="{Binding AddTm5FolderCommand}" Style="{StaticResource QuietButton}" VerticalAlignment="Top" Margin="12,-6,-10,0">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE8F4;" FontFamily="{StaticResource Icons}" FontSize="14" Margin="0,1,8,0"/>
                                                 <TextBlock Text="{Binding [tm5.addfolder], Source={x:Static loc:Loc.Instance}}"/>

@@ -5,6 +5,10 @@
 - Windows set to Traditional Chinese no longer falls back to English.
 - Changelog now in English.
 - Links and images in the README inside the release zip now point to GitHub.
+- Saving the image over a locked file, copying while another app holds the clipboard, or opening a blocked TestMem5 folder shows a message instead of closing the app.
+- The Zen 3 limit message shows the real limit instead of "0 MT/s" for some memory chips.
+- Voltages use a decimal point in every language, the text copied in Korean keeps its columns aligned, and a cut-off Russian text now fits.
+- Screen readers get the names of pages, tabs, buttons and gauges.
 - Updated CI actions.
 
 ## 1.4.0 (PrimeBuild fork, 2026-12-21)

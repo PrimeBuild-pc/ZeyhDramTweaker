@@ -186,7 +186,7 @@ public sealed partial class Loc
         ["sec.termination"] = "終端電阻 (Ω)",
         ["sec.cadbus"] = "CAD_BUS drive (Ω)",
         ["sec.cadtimings"] = "CAD_BUS setup",
-        ["sec.pmu"] = "PMU training",
+        ["sec.pmu"] = "PMU 訓練",
         ["sec.interleave"] = "交錯存取與微調",
         ["col.value"] = "數值",
         ["col.min"] = "最小",

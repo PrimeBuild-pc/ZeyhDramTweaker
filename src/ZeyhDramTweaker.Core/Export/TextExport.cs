@@ -44,14 +44,14 @@ public static class TextExport
 
     static string Pad(string value, int width) => value + new string(' ', width - Columns(value));
 
-    // Plain-text alignment for monospaced clients: count ideographs, kana and fullwidth forms as two columns.
+    // Plain-text alignment for monospaced clients: count ideographs, kana, Hangul and fullwidth forms as two columns.
     static int Columns(string value)
     {
         int width = 0;
         foreach (var rune in value.EnumerateRunes())
         {
             if (Rune.GetUnicodeCategory(rune) is UnicodeCategory.NonSpacingMark or UnicodeCategory.EnclosingMark) continue;
-            width += rune.Value is >= 0x3000 and <= 0x9FFF or >= 0xF900 and <= 0xFAFF
+            width += rune.Value is >= 0x3000 and <= 0x9FFF or >= 0xAC00 and <= 0xD7A3 or >= 0xF900 and <= 0xFAFF
                 or >= 0xFF01 and <= 0xFF60 or >= 0xFFE0 and <= 0xFFE6 or >= 0x20000 and <= 0x3FFFF ? 2 : 1;
         }
         return width;

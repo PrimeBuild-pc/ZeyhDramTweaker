@@ -40,7 +40,7 @@ O Windows pode mostrar o aviso do SmartScreen na primeira vez, porque o executá
 
 ## Como usar
 
-1. Na aba **Memória**, clique em **Ler a memória deste PC**. O app identifica os pentes e os timings atuais.
+1. Na aba **Memória**, clique em **Ler memória do PC**. O app identifica os pentes e os timings atuais.
 2. Escolha um perfil XMP/EXPO do seu pente, ou escolha o perfil na **Calculadora**.
 3. Passe os valores para a BIOS, comece pela tensão indicada e teste com o **TestMem5** na aba **Teste**. Deu erro? Suba a tensão 0.01 V por vez até o máximo indicado, ou afrouxe um passo em tCL, tRCD ou tRFC.
 4. Meça a latência antes e depois para ver o ganho.

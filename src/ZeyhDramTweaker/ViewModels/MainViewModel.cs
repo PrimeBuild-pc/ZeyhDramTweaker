@@ -58,7 +58,12 @@ public sealed partial class MainViewModel : ObservableObject
         ImportCommand = new RelayCommand(ImportThaiphoon);
         ElevateCommand = new RelayCommand(RelaunchElevated);
         ApplyProfileCommand = new RelayCommand(p => { if (p is ProfileViewModel pv) ApplyProfile(pv.Module, pv.Profile); });
-        CopyCommand = new RelayCommand(() => { if (HasResult) { Clipboard.SetText(TextExport.Build(Result!.Model)); Status = L["ui.copied"]; } }, _ => HasResult);
+        CopyCommand = new RelayCommand(() =>
+        {
+            if (!HasResult) return;
+            try { Clipboard.SetText(TextExport.Build(Result!.Model)); Status = L["ui.copied"]; }
+            catch (System.Runtime.InteropServices.ExternalException ex) { Status = ex.Message; }   // another app holds the clipboard
+        }, _ => HasResult);
         SavePngCommand = new RelayCommand(() => SavePngRequested?.Invoke(this, EventArgs.Empty), _ => HasResult);
         ShowNotesCommand = new RelayCommand(() => ShowNotesRequested?.Invoke(this, EventArgs.Empty));
         ReadFromCalcCommand = new RelayCommand(() => { SelectedPage = 1; ReadFromPc(); }, _ => !IsBusy);
