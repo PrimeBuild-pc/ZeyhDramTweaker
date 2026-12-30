@@ -217,6 +217,9 @@
                                     </StackPanel>
                                     <TextBlock Text="{Binding [ui.ic], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}"/>
                                     <ComboBox ItemsSource="{Binding Ics}" SelectedItem="{Binding SelectedIc}" AutomationProperties.Name="{Binding [ui.ic], Source={x:Static loc:Loc.Instance}}"/>
+                                    <TextBlock Text="{Binding ChipSourceText}" Style="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="{Binding ChipSourceText, Converter={StaticResource NullCollapsed}}"/>
+                                    <Button Style="{StaticResource QuietButton}" HorizontalAlignment="Left" Command="{Binding ReadPcCommand}" Margin="-10,0,0,0" Content="{Binding [ui.chip.readnow], Source={x:Static loc:Loc.Instance}}" AutomationProperties.Name="{Binding [ui.chip.readnow], Source={x:Static loc:Loc.Instance}}" Visibility="{Binding CanReadChip, Converter={StaticResource Vis}}"/>
+                                    <Button Style="{StaticResource QuietButton}" HorizontalAlignment="Left" Command="{Binding GetPawnIoCommand}" Margin="-10,0,0,0" Content="{Binding [ui.chip.getpawnio], Source={x:Static loc:Loc.Instance}}" AutomationProperties.Name="{Binding [ui.chip.getpawnio], Source={x:Static loc:Loc.Instance}}" Visibility="{Binding NeedsPawnIo, Converter={StaticResource Vis}}"/>
                                     <TextBlock Text="{Binding [ui.profile], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}"/>
                                     <ComboBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}" AutomationProperties.Name="{Binding [ui.profile], Source={x:Static loc:Loc.Instance}}"/>
                                     <Grid>

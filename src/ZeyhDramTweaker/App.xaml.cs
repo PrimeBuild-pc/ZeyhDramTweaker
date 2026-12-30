@@ -41,6 +41,7 @@ public partial class App : Application
         var capture = Arg("--capture");
 
         if (capture == null) vm.DetectSystem();
+        vm.TrackChoices(); // what the options below set wins over the startup read
         if (Arg("--platform") is { } p && Enum.TryParse<Platform>(p, true, out var plat))
             vm.SelectedPlatform = vm.Platforms.First(o => o.Value == plat);
         if (Arg("--ic") is { } ic && vm.Ics.FirstOrDefault(o => o.Value == ic) is { } ico) vm.SelectedIc = ico;
@@ -73,7 +74,9 @@ public partial class App : Application
             return;
         }
         win.Show();
+        Exit += (_, _) => Task.WaitAny(new[] { vm.PendingRead }, 5000); // let a read put the SPD page back
         if (a.Contains("--read")) vm.ReadPcCommand.Execute(null);
+        else if (!a.Contains("--spd-file")) vm.AutoRead();
     }
 
     /// <summary>Diagnostic for real hardware: everything the reader sees, in one text file.</summary>

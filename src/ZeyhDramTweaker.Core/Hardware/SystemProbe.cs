@@ -10,7 +10,7 @@ public sealed record CpuId(string Vendor, int Family, int Model, int Stepping, s
     public bool IsAmd => Vendor == "AuthenticAMD";
 }
 
-public sealed record DimmInfo(string Manufacturer, string PartNumber, ulong CapacityBytes, int ConfiguredMTs, string Slot);
+public sealed record DimmInfo(string Manufacturer, string PartNumber, ulong CapacityBytes, int ConfiguredMTs, string Slot, int Ranks = 0);
 
 /// <summary>Things we can learn without the driver: CPUID and WMI.</summary>
 public static class SystemProbe
@@ -92,11 +92,12 @@ public static class SystemProbe
         var list = new List<DimmInfo>();
         try
         {
-            using var s = new ManagementObjectSearcher("SELECT Manufacturer, PartNumber, Capacity, ConfiguredClockSpeed, DeviceLocator FROM Win32_PhysicalMemory");
+            using var s = new ManagementObjectSearcher("SELECT Manufacturer, PartNumber, Capacity, ConfiguredClockSpeed, DeviceLocator, Attributes FROM Win32_PhysicalMemory");
             foreach (var o in s.Get())
                 list.Add(new DimmInfo(((o["Manufacturer"] as string) ?? "").Trim(), ((o["PartNumber"] as string) ?? "").Trim(),
                     o["Capacity"] is ulong cap ? cap : 0, o["ConfiguredClockSpeed"] is uint mhz ? (int)mhz : 0,
-                    ((o["DeviceLocator"] as string) ?? "").Trim()));
+                    ((o["DeviceLocator"] as string) ?? "").Trim(),
+                    o["Attributes"] is uint attr ? (int)(attr & 0x0F) : 0)); // SMBIOS rank count, 0 = unknown
         }
         catch { }
         return list;

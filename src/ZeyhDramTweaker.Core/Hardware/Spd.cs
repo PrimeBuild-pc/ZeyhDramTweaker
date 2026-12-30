@@ -78,7 +78,7 @@ public static class SpdReader
                     else
                     {
                         if (!bus.ReadByteData(addr, (byte)i, out spd[page * 256 + i])) return null;
-                        bus.ReadByteData(addr, (byte)(i + 1), out spd[page * 256 + i + 1]);
+                        if (!bus.ReadByteData(addr, (byte)(i + 1), out spd[page * 256 + i + 1])) return null;
                     }
                 }
             }
@@ -109,8 +109,8 @@ public static class SpdReader
                     if (off <= 126 && bus.ReadWordData(addr, reg, out var w)) { spd[page * 128 + off] = (byte)w; spd[page * 128 + off + 1] = (byte)(w >> 8); }
                     else
                     {
-                        bus.ReadByteData(addr, reg, out spd[page * 128 + off]);
-                        bus.ReadByteData(addr, (byte)(reg + 1), out spd[page * 128 + off + 1]);
+                        if (!bus.ReadByteData(addr, reg, out spd[page * 128 + off])) return null;
+                        if (!bus.ReadByteData(addr, (byte)(reg + 1), out spd[page * 128 + off + 1])) return null;
                     }
                 }
             }

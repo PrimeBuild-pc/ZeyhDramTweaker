@@ -218,22 +218,25 @@ public static class SmuMetrics
 /// <summary>Named machine-wide mutex shared with other hardware tools (HWiNFO, ZenTimings, LibreHardwareMonitor).</summary>
 public sealed class GlobalLock : IDisposable
 {
-    readonly Mutex? _m;
-    readonly bool _owned;
+    readonly Mutex _m;
+
+    /// <summary>Throws <see cref="TimeoutException"/> when the lock is not acquired: the caller must not touch the bus.</summary>
     public GlobalLock(string name, int timeoutMs = 2000)
     {
-        try
-        {
-            _m = new Mutex(false, name);
-            _owned = _m.WaitOne(timeoutMs);
-        }
-        catch (AbandonedMutexException) { _owned = true; }
-        catch (UnauthorizedAccessException) { _m = null; }
+        try { _m = new Mutex(false, name); }
+        catch (UnauthorizedAccessException) { _m = Mutex.OpenExisting(name); }
+        bool owned;
+        try { owned = _m.WaitOne(timeoutMs); }
+        catch (AbandonedMutexException) { owned = true; }
+        if (owned) return;
+        _m.Dispose();
+        throw new TimeoutException(name + " is held by another program");
     }
+
     public void Dispose()
     {
-        if (_owned) try { _m?.ReleaseMutex(); } catch (ApplicationException) { }
-        _m?.Dispose();
+        try { _m.ReleaseMutex(); } catch (ApplicationException) { }
+        _m.Dispose();
     }
 }
 

@@ -58,7 +58,7 @@ The full list is in the [changelog](CHANGELOG.md).
 
 ## How to use it
 
-1. Open **Memory** and click **Read memory from PC**. Without the driver, pick your processor and memory chip by hand in **Calculate**, or import a Thaiphoon Burner HTML report.
+1. With PawnIO installed and the app running as administrator, your memory is read at startup. Otherwise open **Memory** and click **Read memory from PC**. Without the driver, pick your processor and memory chip by hand in **Calculate**, or import a Thaiphoon Burner HTML report.
 2. Measure the latency in **Test**, so you have a "before" value.
 3. In **Calculate**, choose a profile and start with **SAFE**.
 4. Enter the values in the BIOS, using the suggested starting voltage. The app does not change them for you.
@@ -67,9 +67,9 @@ The full list is in the [changelog](CHANGELOG.md).
 
 ## Screenshots
 
-| Voltages, DDR5 | Memory page, DDR4 (Portuguese interface) |
+| Voltages, DDR5 | Memory page, DDR4 |
 |---|---|
-| <a href="docs/screenshots/voltages-en.png"><img src="docs/screenshots/voltages-en.png" alt="Voltages tab with minimum, recommended and maximum values, and similar factory kits" width="440"></a> | <a href="docs/screenshots/memoria.png"><img src="docs/screenshots/memoria.png" alt="Memory page with the detected sticks, their XMP profile and the timings running now" width="440"></a> |
+| <a href="docs/screenshots/voltages-en.png"><img src="docs/screenshots/voltages-en.png" alt="Voltages tab with minimum, recommended and maximum values, and similar factory kits" width="440"></a> | <a href="docs/screenshots/memory-en.png"><img src="docs/screenshots/memory-en.png" alt="Memory page with the detected sticks, their XMP profile and the timings running now" width="440"></a> |
 
 ## FAQ
 

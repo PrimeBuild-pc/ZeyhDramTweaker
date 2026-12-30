@@ -54,7 +54,8 @@ public sealed partial class MainViewModel : ObservableObject
 
     public MainViewModel()
     {
-        ReadPcCommand = new RelayCommand(ReadFromPc);
+        ReadPcCommand = new RelayCommand(() => ReadFromPc(), _ => !IsBusy);
+        GetPawnIoCommand = new RelayCommand(OpenPawnIoSite);
         ImportCommand = new RelayCommand(ImportThaiphoon);
         ElevateCommand = new RelayCommand(RelaunchElevated);
         ApplyProfileCommand = new RelayCommand(p => { if (p is ProfileViewModel pv) ApplyProfile(pv.Module, pv.Profile); });
@@ -89,6 +90,7 @@ public sealed partial class MainViewModel : ObservableObject
     public RelayCommand ReadPcCommand { get; }
     public RelayCommand ImportCommand { get; }
     public RelayCommand ElevateCommand { get; }
+    public RelayCommand GetPawnIoCommand { get; }
     public RelayCommand ApplyProfileCommand { get; }
     public RelayCommand CopyCommand { get; }
     public RelayCommand SavePngCommand { get; }
@@ -99,12 +101,12 @@ public sealed partial class MainViewModel : ObservableObject
     List<Option<Platform>> _platforms = new();
     public List<Option<Platform>> Platforms { get => _platforms; private set => Set(ref _platforms, value); }
     Option<Platform>? _platform;
-    public Option<Platform>? SelectedPlatform { get => _platform; set { if (Set(ref _platform, value) && value != null) OnPlatformChanged(); } }
+    public Option<Platform>? SelectedPlatform { get => _platform; set { if (Set(ref _platform, value) && value != null) { Choose(nameof(SelectedPlatform)); OnPlatformChanged(); } } }
 
     List<Option<string>> _ics = new();
     public List<Option<string>> Ics { get => _ics; private set => Set(ref _ics, value); }
     Option<string>? _ic;
-    public Option<string>? SelectedIc { get => _ic; set { if (Set(ref _ic, value)) Recalculate(); } }
+    public Option<string>? SelectedIc { get => _ic; set { if (Set(ref _ic, value)) { Choose(nameof(SelectedIc)); RaiseChipSource(); Recalculate(); } } }
 
     List<Option<Profile>> _profiles = new();
     public List<Option<Profile>> Profiles { get => _profiles; private set => Set(ref _profiles, value); }
@@ -115,12 +117,12 @@ public sealed partial class MainViewModel : ObservableObject
     List<Option<int>> _ranks = new();
     public List<Option<int>> RankOptions { get => _ranks; private set => Set(ref _ranks, value); }
     Option<int>? _rank;
-    public Option<int>? SelectedRank { get => _rank; set { if (Set(ref _rank, value)) Recalculate(); } }
+    public Option<int>? SelectedRank { get => _rank; set { if (Set(ref _rank, value)) { Choose(nameof(SelectedRank)); Recalculate(); } } }
 
     List<Option<int>> _dimms = new();
     public List<Option<int>> DimmOptions { get => _dimms; private set => Set(ref _dimms, value); }
     Option<int>? _dimm;
-    public Option<int>? SelectedDimms { get => _dimm; set { if (Set(ref _dimm, value)) Recalculate(); } }
+    public Option<int>? SelectedDimms { get => _dimm; set { if (Set(ref _dimm, value)) { Choose(nameof(SelectedDimms)); Recalculate(); } } }
 
     List<Option<int>> _topologies = new();
     public List<Option<int>> Topologies { get => _topologies; private set => Set(ref _topologies, value); }
@@ -130,7 +132,7 @@ public sealed partial class MainViewModel : ObservableObject
     List<int> _frequencies = new();
     public List<int> Frequencies { get => _frequencies; private set => Set(ref _frequencies, value); }
     int _mts;
-    public int SelectedMts { get => _mts; set { if (Set(ref _mts, value)) Recalculate(); } }
+    public int SelectedMts { get => _mts; set { if (Set(ref _mts, value)) { Choose(nameof(SelectedMts)); Recalculate(); } } }
 
     public List<Option<Preset>> Presets { get; private set; } = new();
     Option<Preset>? _preset;
@@ -157,6 +159,7 @@ public sealed partial class MainViewModel : ObservableObject
             RebuildModules();
             RaiseStatusBar();
             Raise(nameof(LastReadText)); Raise(nameof(Tm5SourcesText));
+            RaiseChipSource();
             BuildNav();
             RefreshTm5();
             LoadLatency();
@@ -184,6 +187,39 @@ public sealed partial class MainViewModel : ObservableObject
     public string DriverText => PawnIoVersion is { } v ? L.Format("ui.status.pawnio", v) : L["ui.status.nopawnio"];
     public string AdminText => IsAdmin ? L["ui.status.admin"] : L["ui.status.user"];
     void RaiseStatusBar() { Raise(nameof(CpuText)); Raise(nameof(MemoryText)); Raise(nameof(DriverText)); Raise(nameof(AdminText)); }
+
+    // ------------------------------------------------------------------ memory chip: where the value comes from
+    string? _readIc;
+    bool _readCertain;
+    ChipSource ChipSource => Detection.ChipSourceOf(PawnIoVersion != null, _spd.Count > 0, SelectedIc?.Value, _readIc, _readCertain);
+    public string ChipSourceText => ChipSource switch
+    {
+        ChipSource.NotRead => L["ui.chip.notread"],
+        ChipSource.DriverMissing => L["ui.chip.nopawnio"],
+        ChipSource.Module => L["ui.chip.module"],
+        ChipSource.Estimated => L["ui.chip.estimated"],
+        _ => "",
+    };
+    public bool CanReadChip => ChipSource == ChipSource.NotRead;
+    public bool NeedsPawnIo => ChipSource == ChipSource.DriverMissing;
+    void RaiseChipSource() { Raise(nameof(ChipSourceText)); Raise(nameof(CanReadChip)); Raise(nameof(NeedsPawnIo)); }
+
+    // ------------------------------------------------------------------ automatic read at startup
+    // Fields set from the command line or by hand while the startup read is pending: it must not replace them.
+    HashSet<string>? _chosen;
+    void Choose(string field) { if (!_suspend) _chosen?.Add(field); }
+    /// <summary>Call after <see cref="DetectSystem"/>, before the command line options are applied.</summary>
+    public void TrackChoices() => _chosen = new();
+
+    /// <summary>Reads the memory once when that needs nothing from the user: already administrator, PawnIO installed.</summary>
+    public void AutoRead()
+    {
+        if (IsAdmin && PawnIoVersion != null) ReadFromPc(auto: true);
+        else _chosen = null;
+    }
+
+    /// <summary>The hardware read in progress, so that closing the app does not cut it in the middle of an SPD page.</summary>
+    public Task PendingRead { get; private set; } = Task.CompletedTask;
 
     CurrentMemory? _current;
     List<SpdModule> _spd = new();
@@ -388,6 +424,8 @@ public sealed partial class MainViewModel : ObservableObject
             _suspend = true;
             if (rep.Mem is { } mem && Catalog.Get(SelectedPlatform!.Value).Mem != mem) SelectedPlatform = Platforms.First(p => Catalog.Get(p.Value).Mem == mem);
             _suspend = true;
+            // an import is a choice made by hand too
+            _chosen?.UnionWith(new[] { nameof(SelectedPlatform), nameof(SelectedIc), nameof(SelectedRank) });
             if (rep.SuggestedIcId is { } ic && Ics.FirstOrDefault(o => o.Value == ic) is { } opt) SelectedIc = opt;
             if (rep.Ranks is int rk) SelectedRank = RankOptions.FirstOrDefault(r => r.Value == rk) ?? SelectedRank;
             SelectedProfile = Profiles.First(p => p.Value == Profile.Manual);
@@ -412,6 +450,8 @@ public sealed partial class MainViewModel : ObservableObject
             if (dimms.Count > 0)
             {
                 _suspend = true;
+                if (Detection.CommonRank(dimms.Select(d => d.Ranks)) is { } rank)
+                    SelectedRank = RankOptions.FirstOrDefault(r => r.Value == rank) ?? SelectedRank;
                 SelectedDimms = DimmOptions.FirstOrDefault(d => d.Value == dimms.Count) ?? SelectedDimms;
                 if (dimms[0].ConfiguredMTs > 0) SelectedMts = Nearest(Frequencies, dimms[0].ConfiguredMTs);
                 _suspend = false;
@@ -425,7 +465,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     /// <summary>Reads the SPD of every stick (IC, XMP/EXPO) and the timings the controller is running now.</summary>
-    async void ReadFromPc()
+    async void ReadFromPc(bool auto = false)
     {
         if (!IsAdmin) { RelaunchElevated(); return; }
         IsBusy = true;
@@ -434,24 +474,29 @@ public sealed partial class MainViewModel : ObservableObject
         {
             var cpu = SystemProbe.ReadCpuId();
             var plat = SystemProbe.PlatformOf(cpu) is { } p ? Catalog.Get(p) : Catalog.Get(SelectedPlatform!.Value);
-            var (spd, cur, spdError) = await Task.Run(() =>
+            var read = Task.Run(() =>
             {
                 List<SpdModule> s = new(); string? err = null;
                 try { s = SpdReader.ReadAll(plat.Mem); } catch (PawnIoException ex) { err = ex.Key; } catch (Exception ex) { err = ex.Message; }
+                if (s.Count == 0) err ??= "spd.none";
                 return (s, UmcReader.Read(plat.Mem), err);
             });
+            PendingRead = read;
+            var (spd, cur, spdError) = await read;
+            var keep = (auto ? _chosen : null) ?? new HashSet<string>();
+            _chosen = null;
             _appliedSpd = null;
             _spd = spd; _current = cur;
-            if (plat.Id != SelectedPlatform!.Value) SelectedPlatform = Platforms.First(o => o.Value == plat.Id);
+            if (!keep.Contains(nameof(SelectedPlatform)) && plat.Id != SelectedPlatform!.Value) SelectedPlatform = Platforms.First(o => o.Value == plat.Id);
             RebuildModules();
             _suspend = true;
-            SelectedRank = RankOptions.FirstOrDefault(r => r.Value == cur.Ranks) ?? SelectedRank;
-            SelectedDimms = DimmOptions.FirstOrDefault(d => d.Value == cur.Dimms) ?? SelectedDimms;
-            if (cur.MTs > 0) SelectedMts = Nearest(Frequencies, cur.MTs);
+            if (!keep.Contains(nameof(SelectedRank))) SelectedRank = RankOptions.FirstOrDefault(r => r.Value == cur.Ranks) ?? SelectedRank;
+            if (!keep.Contains(nameof(SelectedDimms))) SelectedDimms = DimmOptions.FirstOrDefault(d => d.Value == cur.Dimms) ?? SelectedDimms;
+            if (!keep.Contains(nameof(SelectedMts)) && cur.MTs > 0) SelectedMts = Nearest(Frequencies, cur.MTs);
             _suspend = false;
             RaiseStatusBar();
             NeedsElevation = false;
-            SelectReadIc();
+            SelectReadIc(keep.Contains(nameof(SelectedIc)));
             Status = spdError != null ? L.Format("ui.readPartial", L[spdError]) : L.Format("ui.readOk2", spd.Count, cur.MTs);
             MarkRead();
             Recalculate();
@@ -459,7 +504,7 @@ public sealed partial class MainViewModel : ObservableObject
         catch (PawnIoException ex) { Status = L[ex.Key]; NeedsElevation = ex.Key == "pawnio.admin"; }
         catch (InvalidOperationException ex) when (ex.Message.StartsWith("umc.")) { Status = L[ex.Message]; }
         catch (Exception ex) { Status = ex.Message; }
-        finally { _suspend = false; IsBusy = false; }
+        finally { _suspend = false; _chosen = null; IsBusy = false; }
     }
 
     /// <summary>QA/preview: load a --spd-dump file (raw SPD + controller timings) as if it had just been read.</summary>
@@ -506,17 +551,30 @@ public sealed partial class MainViewModel : ObservableObject
         Recalculate();
     }
 
-    void SelectReadIc()
+    void SelectReadIc(bool keepSelection = false)
     {
         var first = _spd.FirstOrDefault();
         var id = first?.IcId;
         if (!IsDdr4 && (first is not { IcCertain: true } || _current?.Dimms != _spd.Count
             || _spd.Any(m => !m.IcCertain || m.IcId != id)))
             id = "ddr5-generic";
-        if (Ics.FirstOrDefault(o => o.Value == id) is not { } ic) return;
-        _suspend = true;
-        SelectedIc = ic;
-        _suspend = false;
+        var ic = Ics.FirstOrDefault(o => o.Value == id);
+        _readIc = ic?.Value;
+        _readCertain = first is { IcCertain: true } && _spd.All(m => m.IcCertain && m.IcId == id);
+        if (ic != null && !keepSelection)
+        {
+            _suspend = true;
+            SelectedIc = ic;
+            _suspend = false;
+        }
+        RaiseChipSource();
+    }
+
+    /// <summary>Opens the driver's site through Explorer, so that the browser does not inherit administrator rights.</summary>
+    void OpenPawnIoSite()
+    {
+        try { Process.Start("explorer.exe", "https://pawnio.eu"); }
+        catch (System.ComponentModel.Win32Exception ex) { Status = ex.Message; }
     }
 
     void RelaunchElevated()

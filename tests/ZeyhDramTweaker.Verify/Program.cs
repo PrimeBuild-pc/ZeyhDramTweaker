@@ -9,6 +9,7 @@
 using System.Globalization;
 using System.Text.Json;
 using ZeyhDramTweaker.Core.Engines;
+using ZeyhDramTweaker.Core.Hardware;
 using ZeyhDramTweaker.Core.Model;
 using ZeyhDramTweaker.Core.Localization;
 
@@ -477,6 +478,43 @@ foreach (var (dir, manual) in new[] { ("", false), ("manual", true), ("manual-fu
     // reusing open rows can only help: block-random below full random, but not by a prefetcher-sized gap
     if (a.FullRandomNs < a.Ns || a.FullRandomNs - a.Ns > 15) Fail($"block {a.Ns:0.0} vs full random {a.FullRandomNs:0.0} ns");
     Console.WriteLine($"[{(failures == before ? "OK" : "FAIL")}] memory latency: block {a.Ns:0.0} / {b.Ns:0.0} ns, full random {a.FullRandomNs:0.0} ns on this machine");
+}
+
+// ------------------------------------------------------------------ 14: automatic detection (no hardware)
+{
+    Section();
+    int before = failures;
+    foreach (var (ranks, want) in new (int[], int?)[] { (new[] { 1, 1, 1, 1 }, 1), (new[] { 2, 2 }, 2), (new[] { 4, 4 }, 2), (new[] { 1, 2 }, null), (new[] { 0, 0 }, null), (new[] { 1, 0 }, null), (Array.Empty<int>(), null) })
+        if (Detection.CommonRank(ranks) != want) Fail($"rank of [{string.Join(",", ranks)}] = {Detection.CommonRank(ranks)}, expected {want}");
+
+    foreach (var (driver, read, selected, id, certain, want) in new (bool, bool, string?, string?, bool, ChipSource)[]
+    {
+        (true, false, "cjr", null, false, ChipSource.NotRead),
+        (false, false, "cjr", null, false, ChipSource.DriverMissing),
+        (true, true, "cjr", "cjr", true, ChipSource.Module),
+        (true, true, "micron-e", "micron-e", false, ChipSource.Estimated),
+        (true, true, "cjr", "micron-e", false, ChipSource.Hidden),     // another chip picked by hand
+        (true, true, "cjr", null, false, ChipSource.Hidden),           // read, chip not identified
+    })
+        if (Detection.ChipSourceOf(driver, read, selected, id, certain) is var got && got != want) Fail($"chip source ({driver},{read},{selected},{id},{certain}) = {got}, expected {want}");
+
+    foreach (var (lang, _) in Loc.Languages)
+    {
+        Loc.Instance.Language = lang;
+        foreach (var key in new[] { "ui.chip.module", "ui.chip.estimated", "ui.chip.notread", "ui.chip.readnow", "ui.chip.nopawnio", "ui.chip.getpawnio", "spd.none" })
+            if (Loc.Instance[key] == key) Fail($"{lang} lacks '{key}'");
+    }
+    Loc.Instance.Language = "pt";
+
+    // a lock held elsewhere must throw, and the failed attempt must not release it
+    var name = @"Local\ZeyhDramTweaker.Verify." + Environment.ProcessId;
+    using var holder = new Mutex(true, name);
+    Exception? error = null;
+    var other = new Thread(() => { try { using var l = new GlobalLock(name, 50); } catch (Exception ex) { error = ex; } });
+    other.Start(); other.Join();
+    if (error is not TimeoutException) Fail($"busy lock: {error?.GetType().Name ?? "acquired"}");
+    try { holder.ReleaseMutex(); } catch (ApplicationException) { Fail("busy lock was released by the failed attempt"); }
+    Console.WriteLine($"[{(failures == before ? "OK" : "FAIL")}] automatic detection: rank from WMI, chip source, texts in {Loc.Languages.Count()} languages, busy lock");
 }
 
 Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} FAILURE(S)");

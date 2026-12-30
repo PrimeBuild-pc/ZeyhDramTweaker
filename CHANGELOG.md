@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- When the app runs as administrator with PawnIO installed, it reads the memory on its own at startup and fills in the chip, rank, number of sticks and speed. Options given on the command line and anything you change meanwhile are kept.
+- Without administrator rights or the driver, the rank now comes from Windows when every stick reports the same value.
+- A line under the memory chip field says whether the chip was read from the module, is an estimate or was not read yet, with a button to read it or to get PawnIO.
+- A failed SPD read is no longer turned into data, and the hardware is not accessed while another program holds the lock.
+
 ## 1.5.0 (PrimeBuild fork, 2026-12-30)
 - Twelve interface languages: added Spanish, German, French, Polish, Korean and Traditional Chinese.
 - Windows set to Traditional Chinese no longer falls back to English.
